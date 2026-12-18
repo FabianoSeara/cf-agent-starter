@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cf-agent-starter",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Static frontend (built by Vite). Agent traffic under /agents/* always goes to the Worker.
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/agents/*"]
+  },
+
+  // Workers AI powers the chat replies. No API key needed.
+  "ai": { "binding": "AI", "remote": true },
+
+  // One Durable Object class = one agent per user. SQLite storage is required
+  // for agent state, chat history, and schedules.
+  "durable_objects": {
+    "bindings": [{ "name": "DemoAgent", "class_name": "DemoAgent" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DemoAgent"] }],
+
+  "observability": { "enabled": true }
+}
