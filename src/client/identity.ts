@@ -22,7 +22,7 @@ function write(id: string) {
 }
 
 function generate(): string {
-  return crypto.randomUUID().slice(0, 8);
+  return crypto.randomUUID(); // 36 chars (122 random bits): not guessable
 }
 
 export function getUserId(): string {
